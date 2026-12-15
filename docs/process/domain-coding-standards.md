@@ -47,6 +47,22 @@
 - Test that aggregate children cannot be mutated through a public collection.
 - Add architecture tests later to enforce the `Domain` dependency boundary.
 
+## Planned architecture tests
+
+Architecture tests will enforce the following rules:
+
+- `MES.Domain` must not depend on Application, Infrastructure,
+  API, or Web projects.
+- `MES.Domain` must not depend on EF Core, ASP.NET Core,
+  SQL Server providers, or external integration libraries.
+- `MES.Application` must not depend on Infrastructure,
+  API, or Web projects.
+- Infrastructure implements application contracts without
+  introducing persistence concerns into domain entities.
+
+These rules will be enforced through automated architecture
+tests when the corresponding testing work is scheduled.
+
 ## Definition of Done additions
 
 - The changed domain behavior has positive and negative tests.
